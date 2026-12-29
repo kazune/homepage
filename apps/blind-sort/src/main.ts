@@ -10,8 +10,13 @@ const nextButton = document.querySelector<HTMLButtonElement>("#next")!;
 const result = document.querySelector<HTMLParagraphElement>("#result")!;
 
 const { init, compare, swap, submit } = createGame((values) => {
-  revealed.textContent = `配列 [${values.join(", ")}]`;
-  revealed.hidden = false;
+  positionButtons.forEach((button, index) => {
+    button.textContent = String(values[index]);
+  });
+  if (values.length === 0) {
+    revealed.textContent = "配列 []";
+    revealed.hidden = false;
+  }
 });
 
 let length = 0;
