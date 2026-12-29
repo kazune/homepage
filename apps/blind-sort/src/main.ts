@@ -46,9 +46,9 @@ function start(): void {
   result.textContent = "";
   revealed.hidden = true;
   revealed.textContent = "";
-  compareButton.disabled = false;
-  swapButton.disabled = false;
-  submitButton.disabled = false;
+  compareButton.hidden = false;
+  swapButton.hidden = false;
+  submitButton.hidden = false;
   nextButton.hidden = true;
   positionButtons = Array.from({ length }, (_, index) => {
     const button = document.createElement("button");
@@ -94,9 +94,9 @@ submitButton.addEventListener("click", () => {
   result.textContent = "成功";
   instructions.textContent = `「次へ」で${length + 1}要素に挑戦。`;
   positionButtons.forEach((button) => { button.disabled = true; });
-  compareButton.disabled = true;
-  swapButton.disabled = true;
-  submitButton.disabled = true;
+  compareButton.hidden = true;
+  swapButton.hidden = true;
+  submitButton.hidden = true;
   nextButton.hidden = false;
   nextButton.focus();
 });
