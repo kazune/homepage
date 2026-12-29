@@ -10,7 +10,7 @@ main {
   padding: 0 1rem;
 }
 
-#positions, .actions {
+#positions, .actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;

@@ -6,13 +6,16 @@ const revealed = document.querySelector<HTMLParagraphElement>("#revealed")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
 const swapButton = document.querySelector<HTMLButtonElement>("#swap")!;
 const submitButton = document.querySelector<HTMLButtonElement>("#submit")!;
+const replayButton = document.querySelector<HTMLButtonElement>("#replay")!;
 const nextButton = document.querySelector<HTMLButtonElement>("#next")!;
+const replayControls = document.querySelector<HTMLDivElement>("#replay-controls")!;
+const previousOperation = document.querySelector<HTMLButtonElement>("#previous-operation")!;
+const nextOperation = document.querySelector<HTMLButtonElement>("#next-operation")!;
 const result = document.querySelector<HTMLParagraphElement>("#result")!;
 
 const { init, compare, swap, submit } = createGame((values) => {
-  positionButtons.forEach((button, index) => {
-    button.textContent = String(values[index]);
-  });
+  replayValues = [...values];
+  showValues();
   if (values.length === 0) {
     revealed.textContent = "配列 []";
     revealed.hidden = false;
@@ -22,6 +25,29 @@ const { init, compare, swap, submit } = createGame((values) => {
 let length = 0;
 const selected: number[] = [];
 let positionButtons: HTMLButtonElement[] = [];
+const history: ({ message: string; swap?: [number, number] })[] = [];
+let replayValues: number[] = [];
+let replayStep = 0;
+
+function showValues(): void {
+  positionButtons.forEach((button, index) => {
+    button.textContent = String(replayValues[index]);
+  });
+}
+
+function replaySwap(operation: typeof history[number]): void {
+  if (operation.swap) {
+    const [i, j] = operation.swap;
+    [replayValues[i], replayValues[j]] = [replayValues[j], replayValues[i]];
+  }
+}
+
+function showReplayStep(): void {
+  showValues();
+  result.textContent = history[replayStep - 1]?.message ?? "最初の配列";
+  previousOperation.disabled = replayStep === 0;
+  nextOperation.disabled = replayStep === history.length;
+}
 
 function updateSelection(): void {
   positionButtons.forEach((button, index) => {
@@ -42,6 +68,9 @@ function canOperate(): boolean {
 
 function start(): void {
   init(length);
+  history.length = 0;
+  replayValues = [];
+  replayStep = 0;
   instructions.textContent = length < 2
     ? "「整列完了」を押してください。"
     : "2つの位置を選び、比較と交換で値を昇順に並べてください。";
@@ -52,6 +81,8 @@ function start(): void {
   compareButton.hidden = false;
   swapButton.hidden = false;
   submitButton.hidden = false;
+  replayButton.hidden = true;
+  replayControls.hidden = true;
   nextButton.hidden = true;
   positionButtons = Array.from({ length }, (_, index) => {
     const button = document.createElement("button");
@@ -80,14 +111,18 @@ compareButton.addEventListener("click", () => {
   const left = Math.min(first, second);
   const right = Math.max(first, second);
   const relation = ["<", "=", ">"][compare(left, right) + 1];
-  result.textContent = `[${left}] ${relation} [${right}]`;
+  const message = `[${left}] ${relation} [${right}]`;
+  history.push({ message });
+  result.textContent = message;
 });
 
 swapButton.addEventListener("click", () => {
   if (!canOperate()) return;
   const [i, j] = selected;
   swap(i, j);
-  result.textContent = `[${i}] と [${j}] を交換しました`;
+  const message = `[${i}] と [${j}] を交換しました`;
+  history.push({ message, swap: [i, j] });
+  result.textContent = message;
 });
 
 submitButton.addEventListener("click", () => {
@@ -97,13 +132,38 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
-  instructions.textContent = `「次へ」で${length + 1}要素に挑戦。`;
+  instructions.textContent = `「続ける」で${length + 1}要素に挑戦。`;
   positionButtons.forEach((button) => { button.disabled = true; });
   compareButton.hidden = true;
   swapButton.hidden = true;
   submitButton.hidden = true;
+  replayButton.hidden = history.length === 0;
   nextButton.hidden = false;
   nextButton.focus();
+});
+
+replayButton.addEventListener("click", () => {
+  for (let index = history.length - 1; index >= 0; index -= 1) {
+    replaySwap(history[index]);
+  }
+  replayControls.hidden = false;
+  showReplayStep();
+  nextOperation.focus();
+  replayButton.hidden = true;
+});
+
+previousOperation.addEventListener("click", () => {
+  replayStep -= 1;
+  replaySwap(history[replayStep]);
+  showReplayStep();
+  if (previousOperation.disabled) nextOperation.focus();
+});
+
+nextOperation.addEventListener("click", () => {
+  replaySwap(history[replayStep]);
+  replayStep += 1;
+  showReplayStep();
+  if (nextOperation.disabled) previousOperation.focus();
 });
 
 nextButton.addEventListener("click", () => {
