@@ -1,0 +1,6 @@
+{
+  "name": "sort-algo",
+  "title": "ソートアルゴリズム比較",
+  "path": "/apps/sort-algo/",
+  "description": "同じ入力で2つのソートを再生し、計測時間と操作の違いを比較できます。"
+}
