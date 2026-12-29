@@ -120,7 +120,3 @@ button[data-needs-selection]:hover {
 #element-count + #positions {
   margin-block-start: 0.5rem;
 }
-
-#revealed {
-  overflow-wrap: anywhere;
-}

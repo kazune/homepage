@@ -3,7 +3,6 @@ import { createGame } from "./game.js";
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
 const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
-const revealed = document.querySelector<HTMLParagraphElement>("#revealed")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
 const swapButton = document.querySelector<HTMLButtonElement>("#swap")!;
 const submitButton = document.querySelector<HTMLButtonElement>("#submit")!;
@@ -20,10 +19,6 @@ const result = document.querySelector<HTMLParagraphElement>("#result")!;
 const { init, compare, swap, submit } = createGame((values) => {
   replayValues = [...values];
   showValues();
-  if (values.length === 0) {
-    revealed.textContent = "配列 []";
-    revealed.hidden = false;
-  }
 });
 
 let length = 0;
@@ -124,8 +119,6 @@ function start(): void {
     : "2つの位置を選び、比較と交換で値を昇順に並べてください。";
   selected.length = 0;
   result.textContent = "";
-  revealed.hidden = true;
-  revealed.textContent = "";
   compareButton.hidden = false;
   swapButton.hidden = false;
   submitButton.hidden = false;
@@ -187,7 +180,10 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
-  instructions.textContent = `「続ける」で${length + 1}要素に挑戦。`;
+  const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
+  instructions.textContent = length < 2
+    ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
+    : continueMessage;
   positionButtons.forEach((button) => { button.disabled = true; });
   compareButton.hidden = true;
   swapButton.hidden = true;
