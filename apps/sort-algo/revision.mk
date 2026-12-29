@@ -1,2 +1,2 @@
 SOURCE_URL := https://github.com/kazune/sort-algo.git
-SOURCE_COMMIT := 14acce16e653faeaebfc3ad5d5b746e025c53f8e
+SOURCE_COMMIT := 98bb41a7aa4953ab46f9bc3f85de3673cfef02b8
