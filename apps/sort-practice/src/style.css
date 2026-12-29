@@ -1,0 +1,122 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  --compare-fill: #ffe2bf;
+  --swap-fill: #d3f3dc;
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+#positions, .actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+button {
+  --button-blue: #0017c1;
+  --button-hover: #000f80;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--button-blue);
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--button-blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#replay-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-inline-end: 0.5rem;
+  border-inline-end: 1px solid #a6a6a6;
+}
+
+#replay-controls button {
+  padding-inline: 0.5rem;
+}
+
+button:not(:disabled, [aria-disabled="true"], [data-needs-selection]):hover {
+  background-color: #e8ecff;
+  text-decoration: underline;
+}
+
+button:where(#submit, #next) {
+  background-color: var(--button-blue);
+  color: white;
+}
+
+button:is(#submit, #next):not(:disabled, [aria-disabled="true"]):hover {
+  background-color: var(--button-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #ffd43d;
+}
+
+button:is(:disabled, [aria-disabled="true"], [data-needs-selection]) {
+  border-color: #a6a6a6;
+  background-color: #ededed;
+  color: #626262;
+}
+
+button:is(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+}
+
+button[data-needs-selection]:hover {
+  text-decoration: underline;
+}
+
+#positions button {
+  box-sizing: border-box;
+  min-inline-size: calc(5ch + 2rem + 2px);
+  font-variant-numeric: tabular-nums;
+}
+
+#positions button:disabled {
+  border-color: transparent;
+  background-color: transparent;
+  color: #1a1a1a;
+}
+
+#positions button:is([aria-pressed="true"]:enabled, [data-replay-target]) {
+  border-width: 3px;
+  padding: calc(0.5rem - 2px) calc(1rem - 2px);
+}
+
+#positions button[data-replay-target] {
+  border-color: #1a1a1a;
+}
+
+#compare:not([data-needs-selection]),
+#positions button[data-operation="compare"] {
+  background-color: var(--compare-fill);
+}
+
+#swap:not([data-needs-selection]),
+#positions button[data-operation="swap"] {
+  background-color: var(--swap-fill);
+}
+
+#element-count {
+  margin-block: 1rem 0;
+  color: #626262;
+  font-size: 0.875rem;
+}
+
+#element-count + #positions {
+  margin-block-start: 0.5rem;
+}
