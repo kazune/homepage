@@ -27,8 +27,14 @@ function updateSelection(): void {
   positionButtons.forEach((button, index) => {
     button.setAttribute("aria-pressed", String(selected.includes(index)));
   });
-  compareButton.disabled = selected.length !== 2;
-  swapButton.disabled = selected.length !== 2;
+}
+
+function canOperate(): boolean {
+  if (selected.length === 2) return true;
+  result.textContent = length < 2
+    ? "比較・交換は2要素から使えます。"
+    : "位置を2つ選んでください。";
+  return false;
 }
 
 function start(): void {
@@ -40,6 +46,8 @@ function start(): void {
   result.textContent = "";
   revealed.hidden = true;
   revealed.textContent = "";
+  compareButton.disabled = false;
+  swapButton.disabled = false;
   submitButton.disabled = false;
   nextButton.hidden = true;
   positionButtons = Array.from({ length }, (_, index) => {
@@ -64,12 +72,14 @@ function start(): void {
 }
 
 compareButton.addEventListener("click", () => {
+  if (!canOperate()) return;
   const [i, j] = selected;
   const relation = ["<", "=", ">"][compare(i, j) + 1];
   result.textContent = `[${i}] ${relation} [${j}]`;
 });
 
 swapButton.addEventListener("click", () => {
+  if (!canOperate()) return;
   const [i, j] = selected;
   swap(i, j);
   result.textContent = `[${i}] と [${j}] を交換しました`;
