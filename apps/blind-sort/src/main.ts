@@ -28,7 +28,6 @@ function updateSelection(): void {
 
 function start(): void {
   init(length);
-  instructions.hidden = false;
   instructions.textContent = length < 2
     ? "「整列完了」を押してください。"
     : "2つの位置を選び、比較と交換で値を昇順に並べてください。";
@@ -78,7 +77,7 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
-  instructions.hidden = true;
+  instructions.textContent = `「次へ」で${length + 1}要素に挑戦。`;
   positionButtons.forEach((button) => { button.disabled = true; });
   compareButton.disabled = true;
   swapButton.disabled = true;
