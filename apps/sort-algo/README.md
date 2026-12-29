@@ -1,6 +1,7 @@
 # ソートアルゴリズム比較
 
 `/apps/sort-algo/` で同じ入力に対する2種類のソートを比較できます。
+ソートの実装、ベンチマーク、ブラウザ用ビューアのソースは GitHub のリポジトリで参照できます。 [kazune/sort-algo](https://github.com/kazune/sort-algo)
 公開するソースの取得元とコミットは `revision.mk` で指定します。
 
 ```sh
