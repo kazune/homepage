@@ -111,6 +111,16 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-fill);
 }
 
+#element-count {
+  margin-block: 1rem 0;
+  color: #626262;
+  font-size: 0.875rem;
+}
+
+#element-count + #positions {
+  margin-block-start: 0.5rem;
+}
+
 #revealed {
   overflow-wrap: anywhere;
 }

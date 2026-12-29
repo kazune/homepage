@@ -1,6 +1,7 @@
 import { createGame } from "./game.js";
 
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
+const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
 const revealed = document.querySelector<HTMLParagraphElement>("#revealed")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
@@ -114,6 +115,7 @@ function canOperate(): boolean {
 function start(): void {
   stopPlayback();
   init(length);
+  elementCount.textContent = `要素数 ${length}`;
   history.length = 0;
   replayValues = [];
   replayStep = 0;
