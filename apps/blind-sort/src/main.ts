@@ -76,9 +76,11 @@ function start(): void {
 
 compareButton.addEventListener("click", () => {
   if (!canOperate()) return;
-  const [i, j] = selected;
-  const relation = ["<", "=", ">"][compare(i, j) + 1];
-  result.textContent = `[${i}] ${relation} [${j}]`;
+  const [first, second] = selected;
+  const left = Math.min(first, second);
+  const right = Math.max(first, second);
+  const relation = ["<", "=", ">"][compare(left, right) + 1];
+  result.textContent = `[${left}] ${relation} [${right}]`;
 });
 
 swapButton.addEventListener("click", () => {
