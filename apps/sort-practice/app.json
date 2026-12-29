@@ -1,6 +1,6 @@
 {
-  "name": "blind-sort",
-  "title": "ブラインドソート",
-  "path": "/apps/blind-sort/",
+  "name": "sort-practice",
+  "title": "ソート実習",
+  "path": "/apps/sort-practice/",
   "description": "値を見ずに、比較と交換だけで配列を昇順に並べるゲーム"
 }
