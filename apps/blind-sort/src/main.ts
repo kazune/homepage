@@ -1,5 +1,6 @@
 import { createGame } from "./game.js";
 
+const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
 const revealed = document.querySelector<HTMLParagraphElement>("#revealed")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
@@ -27,6 +28,10 @@ function updateSelection(): void {
 
 function start(): void {
   init(length);
+  instructions.hidden = false;
+  instructions.textContent = length < 2
+    ? "「整列完了」を押してください。"
+    : "2つの位置を選び、比較と交換で値を昇順に並べてください。";
   selected.length = 0;
   result.textContent = "";
   revealed.hidden = true;
@@ -73,6 +78,7 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
+  instructions.hidden = true;
   positionButtons.forEach((button) => { button.disabled = true; });
   compareButton.disabled = true;
   swapButton.disabled = true;
