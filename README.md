@@ -115,14 +115,16 @@ Node.jsとpnpmはVoltaで管理する。
 pnpm install --frozen-lockfile
 ```
 
-通常は `make dist` または `make deploy` の中で自動的に実行されるため、個別に実行する必要はない。
+通常は `make -j1 dist` または `make -j1 deploy` の中で自動的に実行されるため、個別に実行する必要はない。
 
 TypeScriptはルートの開発依存として導入され、各Makefileから `pnpm exec` 経由で実行される。
 
 ## ルートビルド
 
+各アプリのビルドが完了してから成果物を集約するため、ルートのビルドとデプロイは `-j1` を指定して直列で実行する。
+
 ```bash
-make dist
+make -j1 dist
 ```
 
 上記で以下を実行する。
@@ -133,8 +135,17 @@ make dist
 
 ## デプロイ（世代管理 + currentリンク）
 
+Ubuntu VPS の初回セットアップでは、`sort-algo` のビルドに必要なツールを導入する。
+
 ```bash
-make deploy DEPLOY_BASE=/var/www/homepage
+sudo apt update
+sudo apt install build-essential python3 zstd git
+```
+
+`sort-algo` の固定コミットを初めて取得するときは、VPS から GitHub への接続が必要になる。
+
+```bash
+make -j1 deploy DEPLOY_BASE=/var/www/homepage
 ```
 
 上記で以下を実行する。
