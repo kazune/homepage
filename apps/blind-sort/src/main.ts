@@ -27,6 +27,9 @@ function updateSelection(): void {
   positionButtons.forEach((button, index) => {
     button.setAttribute("aria-pressed", String(selected.includes(index)));
   });
+  const needsSelection = selected.length < 2;
+  compareButton.toggleAttribute("data-needs-selection", needsSelection);
+  swapButton.toggleAttribute("data-needs-selection", needsSelection);
 }
 
 function canOperate(): boolean {

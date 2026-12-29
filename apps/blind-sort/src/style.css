@@ -18,14 +18,66 @@ main {
 }
 
 button {
+  --button-blue: #0017c1;
+  --button-hover: #000f80;
   min-width: 3rem;
-  min-height: 2.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--button-blue);
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--button-blue);
   font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-button[aria-pressed="true"] {
-  background: #174ea6;
+button:not(:disabled, [aria-disabled="true"], [data-needs-selection]):hover {
+  background-color: #e8ecff;
+  text-decoration: underline;
+}
+
+button:where(#submit, #next, [aria-pressed="true"]) {
+  background-color: var(--button-blue);
   color: white;
+}
+
+button:is(#submit, #next, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]):hover {
+  background-color: var(--button-hover);
+}
+
+button[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 2px white;
+}
+
+button:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #ffd43d;
+}
+
+button[aria-pressed="true"]:not(:disabled, [aria-disabled="true"]):focus-visible {
+  box-shadow: inset 0 0 0 2px white, 0 0 0 6px #ffd43d;
+}
+
+button:is(:disabled, [aria-disabled="true"], [data-needs-selection]) {
+  border-color: #a6a6a6;
+  background-color: #ededed;
+  color: #626262;
+}
+
+button:is(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+}
+
+button[data-needs-selection]:hover {
+  text-decoration: underline;
+}
+
+#positions button:disabled {
+  border-color: transparent;
+  background-color: transparent;
+  color: #1a1a1a;
 }
 
 #revealed {
