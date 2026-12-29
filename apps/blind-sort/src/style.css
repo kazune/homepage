@@ -32,6 +32,18 @@ button {
   cursor: pointer;
 }
 
+#replay-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-inline-end: 0.5rem;
+  border-inline-end: 1px solid #a6a6a6;
+}
+
+#replay-controls button {
+  padding-inline: 0.5rem;
+}
+
 button:not(:disabled, [aria-disabled="true"], [data-needs-selection]):hover {
   background-color: #e8ecff;
   text-decoration: underline;
@@ -78,6 +90,10 @@ button[data-needs-selection]:hover {
   border-color: transparent;
   background-color: transparent;
   color: #1a1a1a;
+}
+
+#positions button[data-replay-target] {
+  border-color: var(--button-blue);
 }
 
 #revealed {

@@ -18,11 +18,13 @@
       <button id="swap" type="button">交換</button>
       <button id="submit" type="button">整列完了</button>
       <button id="replay" type="button" hidden>リプレイ</button>
+      <div id="replay-controls" role="group" aria-label="リプレイ操作" hidden>
+        <button id="initial-state" type="button">初期状態</button>
+        <button id="previous-operation" type="button">前の操作</button>
+        <button id="playback" type="button" aria-label="再生"><span aria-hidden="true">▶</span></button>
+        <button id="next-operation" type="button">次の操作</button>
+      </div>
       <button id="next" type="button" hidden>続ける</button>
-    </div>
-    <div id="replay-controls" class="actions" hidden>
-      <button id="previous-operation" type="button">前の操作</button>
-      <button id="next-operation" type="button">次の操作</button>
     </div>
     <p id="result" role="status"></p>
   </main>
