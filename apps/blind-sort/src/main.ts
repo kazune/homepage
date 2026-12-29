@@ -29,10 +29,9 @@ let length = 0;
 const selected: number[] = [];
 let positionButtons: HTMLButtonElement[] = [];
 type Operation = {
-  kind: "compare" | "swap";
   positions: [number, number];
   message: string;
-};
+} & ({ kind: "compare"; relation: -1 | 0 | 1 } | { kind: "swap" });
 
 const history: Operation[] = [];
 let replayValues: number[] = [];
@@ -64,12 +63,30 @@ function replaySwap(operation: Operation): void {
   }
 }
 
+function showOperationColors(operation?: Operation): void {
+  positionButtons.forEach((button, index) => {
+    button.removeAttribute("data-operation");
+    if (!operation) return;
+
+    const [left, right] = operation.positions;
+    if (operation.kind === "swap") {
+      if (index === left || index === right) button.dataset.operation = "swap";
+    } else if (
+      (index === left && operation.relation >= 0)
+      || (index === right && operation.relation <= 0)
+    ) {
+      button.dataset.operation = "compare";
+    }
+  });
+}
+
 function showReplayStep(): void {
   showValues();
   const operation = history[replayStep - 1];
   positionButtons.forEach((button, index) => {
     button.toggleAttribute("data-replay-target", operation?.positions.includes(index) ?? false);
   });
+  showOperationColors(operation);
   result.textContent = operation?.message ?? "最初の配列";
   initialState.disabled = replayStep === 0;
   previousOperation.disabled = replayStep === 0;
@@ -126,6 +143,7 @@ function start(): void {
         selected.push(index);
       }
       result.textContent = "";
+      showOperationColors();
       updateSelection();
     });
     return button;
@@ -139,9 +157,12 @@ compareButton.addEventListener("click", () => {
   const [first, second] = selected;
   const left = Math.min(first, second);
   const right = Math.max(first, second);
-  const relation = ["<", "=", ">"][compare(left, right) + 1];
-  const message = `[${left}] ${relation} [${right}]`;
-  history.push({ kind: "compare", positions: [left, right], message });
+  const relation = compare(left, right);
+  const symbol = ["<", "=", ">"][relation + 1];
+  const message = `[${left}] ${symbol} [${right}]`;
+  const operation: Operation = { kind: "compare", positions: [left, right], relation, message };
+  history.push(operation);
+  showOperationColors(operation);
   result.textContent = message;
 });
 
@@ -150,11 +171,14 @@ swapButton.addEventListener("click", () => {
   const [i, j] = selected;
   swap(i, j);
   const message = `[${i}] と [${j}] を交換しました`;
-  history.push({ kind: "swap", positions: [i, j], message });
+  const operation: Operation = { kind: "swap", positions: [i, j], message };
+  history.push(operation);
+  showOperationColors(operation);
   result.textContent = message;
 });
 
 submitButton.addEventListener("click", () => {
+  showOperationColors();
   if (!submit()) {
     result.textContent = "失敗";
     return;
