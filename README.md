@@ -133,6 +133,15 @@ make dist
 
 ## デプロイ（世代管理 + currentリンク）
 
+Ubuntu VPS の初回セットアップでは、`sort-algo` のビルドに必要なツールを導入する。
+
+```bash
+sudo apt update
+sudo apt install build-essential python3 zstd git
+```
+
+`sort-algo` の固定コミットを初めて取得するときは、VPS から GitHub への接続が必要になる。
+
 ```bash
 make deploy DEPLOY_BASE=/var/www/homepage
 ```
