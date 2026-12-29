@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+#positions, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  font: inherit;
+}
+
+button[aria-pressed="true"] {
+  background: #174ea6;
+  color: white;
+}
+
+#revealed {
+  overflow-wrap: anywhere;
+}

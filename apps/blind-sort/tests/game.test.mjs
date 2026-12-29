@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+
+const source = await readFile(new URL("../dist/assets/game.js", import.meta.url));
+const { createGame } = await import(`data:text/javascript;base64,${source.toString("base64")}`);
+
+test("比較と交換ができ、成功した申告だけが値を開示する", (t) => {
+  const samples = [0.9, 0, 0, 0.99, 0.99];
+  const random = t.mock.method(Math, "random", () => samples.shift());
+  const reveals = [];
+  const game = createGame((values) => reveals.push(values));
+
+  game.init(3);
+  assert.equal(random.mock.callCount(), 3);
+  assert.equal(game.compare(0, 1), 1);
+  assert.equal(game.compare(1, 0), -1);
+  assert.equal(game.compare(1, 2), 0);
+  assert.equal(game.submit(), false);
+  assert.deepEqual(reveals, []);
+  game.swap(0, 2);
+  assert.deepEqual(reveals, []);
+  assert.equal(game.submit(), true);
+  assert.deepEqual(reveals, [[1, 1, 3]]);
+
+  game.init(2);
+  assert.equal(random.mock.callCount(), 5);
+  assert.equal(game.submit(), true);
+  assert.deepEqual(reveals, [[1, 1, 3], [2, 2]]);
+});
+
+test("不正な添字での交換は配列を変更しない", (t) => {
+  t.mock.method(Math, "random", () => 0);
+  const game = createGame(() => {});
+  assert.throws(() => game.init(1), RangeError);
+  assert.throws(() => game.init(2.5), RangeError);
+  game.init(2);
+  assert.throws(() => game.compare(-1, 0), RangeError);
+  assert.throws(() => game.swap(0, 2), RangeError);
+  assert.throws(() => game.swap(0.5, 1), RangeError);
+  assert.equal(game.compare(0, 1), 0);
+});

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ブラインドソート</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/main.js"></script>
+</head>
+<body>
+  <main>
+    <h1>ブラインドソート</h1>
+    <p>2つの位置を選び、比較と交換で値を昇順に並べてください。</p>
+    <div id="positions" role="group" aria-label="配列の位置"></div>
+    <p id="revealed" hidden></p>
+    <div class="actions">
+      <button id="compare" type="button" disabled>比較</button>
+      <button id="swap" type="button" disabled>交換</button>
+      <button id="submit" type="button">整列完了</button>
+      <button id="next" type="button" hidden>次へ</button>
+    </div>
+    <p id="result" role="status"></p>
+  </main>
+</body>
+</html>

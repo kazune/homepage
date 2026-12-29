@@ -1,0 +1,6 @@
+{
+  "name": "blind-sort",
+  "title": "ブラインドソート",
+  "path": "/apps/blind-sort/",
+  "description": "値を見ずに、比較と交換だけで配列を昇順に並べるゲーム"
+}

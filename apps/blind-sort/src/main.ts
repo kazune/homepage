@@ -1,0 +1,90 @@
+import { createGame } from "./game.js";
+
+const positions = document.querySelector<HTMLDivElement>("#positions")!;
+const revealed = document.querySelector<HTMLParagraphElement>("#revealed")!;
+const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
+const swapButton = document.querySelector<HTMLButtonElement>("#swap")!;
+const submitButton = document.querySelector<HTMLButtonElement>("#submit")!;
+const nextButton = document.querySelector<HTMLButtonElement>("#next")!;
+const result = document.querySelector<HTMLParagraphElement>("#result")!;
+
+const { init, compare, swap, submit } = createGame((values) => {
+  revealed.textContent = `配列 [${values.join(", ")}]`;
+  revealed.hidden = false;
+});
+
+let length = 6;
+const selected: number[] = [];
+let positionButtons: HTMLButtonElement[] = [];
+
+function updateSelection(): void {
+  positionButtons.forEach((button, index) => {
+    button.setAttribute("aria-pressed", String(selected.includes(index)));
+  });
+  compareButton.disabled = selected.length !== 2;
+  swapButton.disabled = selected.length !== 2;
+}
+
+function start(): void {
+  init(length);
+  selected.length = 0;
+  result.textContent = "";
+  revealed.hidden = true;
+  revealed.textContent = "";
+  submitButton.disabled = false;
+  nextButton.hidden = true;
+  positionButtons = Array.from({ length }, (_, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `[${index}]`;
+    button.addEventListener("click", () => {
+      const selectionIndex = selected.indexOf(index);
+      if (selectionIndex >= 0) {
+        selected.splice(selectionIndex, 1);
+      } else {
+        if (selected.length === 2) selected.shift();
+        selected.push(index);
+      }
+      result.textContent = "";
+      updateSelection();
+    });
+    return button;
+  });
+  positions.replaceChildren(...positionButtons);
+  updateSelection();
+}
+
+compareButton.addEventListener("click", () => {
+  const [i, j] = selected;
+  const relation = ["<", "=", ">"][compare(i, j) + 1];
+  result.textContent = `[${i}] ${relation} [${j}]`;
+});
+
+swapButton.addEventListener("click", () => {
+  const [i, j] = selected;
+  swap(i, j);
+  result.textContent = "";
+});
+
+submitButton.addEventListener("click", () => {
+  if (!submit()) {
+    result.textContent = "失敗";
+    return;
+  }
+
+  result.textContent = "成功";
+  positionButtons.forEach((button) => { button.disabled = true; });
+  compareButton.disabled = true;
+  swapButton.disabled = true;
+  submitButton.disabled = true;
+  nextButton.hidden = false;
+  nextButton.focus();
+});
+
+nextButton.addEventListener("click", () => {
+  length += 1;
+  start();
+  positionButtons[0].focus();
+});
+
+start();
