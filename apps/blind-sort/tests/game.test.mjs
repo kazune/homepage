@@ -29,10 +29,25 @@ test("比較と交換ができ、成功した申告だけが値を開示する",
   assert.deepEqual(reveals, [[1, 1, 3], [2, 2]]);
 });
 
+test("0要素と1要素の配列は申告に成功する", (t) => {
+  t.mock.method(Math, "random", () => 0);
+  const reveals = [];
+  const game = createGame((values) => reveals.push(values));
+
+  game.init(0);
+  assert.deepEqual(reveals, []);
+  assert.equal(game.submit(), true);
+
+  game.init(1);
+  assert.deepEqual(reveals, [[]]);
+  assert.equal(game.submit(), true);
+  assert.deepEqual(reveals, [[], [1]]);
+});
+
 test("不正な添字での交換は配列を変更しない", (t) => {
   t.mock.method(Math, "random", () => 0);
   const game = createGame(() => {});
-  assert.throws(() => game.init(1), RangeError);
+  assert.throws(() => game.init(-1), RangeError);
   assert.throws(() => game.init(2.5), RangeError);
   game.init(2);
   assert.throws(() => game.compare(-1, 0), RangeError);

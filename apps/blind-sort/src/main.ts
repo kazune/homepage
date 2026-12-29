@@ -13,7 +13,7 @@ const { init, compare, swap, submit } = createGame((values) => {
   revealed.hidden = false;
 });
 
-let length = 6;
+let length = 0;
 const selected: number[] = [];
 let positionButtons: HTMLButtonElement[] = [];
 
@@ -63,7 +63,7 @@ compareButton.addEventListener("click", () => {
 swapButton.addEventListener("click", () => {
   const [i, j] = selected;
   swap(i, j);
-  result.textContent = "";
+  result.textContent = `[${i}] と [${j}] を交換しました`;
 });
 
 submitButton.addEventListener("click", () => {
