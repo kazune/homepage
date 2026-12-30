@@ -1,11 +1,15 @@
 export function createGame(reveal: (values: readonly number[]) => void) {
+  let length = 0;
   let values: number[] = [];
 
   function init(n: number): void {
-    if (!Number.isInteger(n) || n < 0 || n > 0xffff_ffff) {
+    if (!Number.isInteger(n) || n < 0 || n > 0x7fff_ffff) {
       throw new RangeError("Invalid array length");
     }
-    values = Array.from({ length: n }, () => Math.floor(Math.random() * n) + 1);
+    values = Array.from({ length: 2 * n }, (_, index) =>
+      index < n ? Math.floor(Math.random() * n) + 1 : Infinity,
+    );
+    length = n;
   }
 
   function valueAt(index: number): number {
@@ -34,7 +38,7 @@ export function createGame(reveal: (values: readonly number[]) => void) {
     const sorted = values.every(
       (value, index) => index === 0 || values[index - 1] <= value,
     );
-    if (sorted) reveal(values.slice());
+    if (sorted) reveal(values.slice(0, length));
     return sorted;
   }
 
