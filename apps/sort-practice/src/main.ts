@@ -31,6 +31,7 @@ type Operation = {
 } & ({ kind: "compare"; relation: -1 | 0 | 1 } | { kind: "swap" });
 
 const history: Operation[] = [];
+let consecutiveSwaps = 0;
 let totalComparisons = 0;
 let replayValues: number[] = [];
 let replayStep = 0;
@@ -61,15 +62,16 @@ function replaySwap(operation: Operation): void {
   }
 }
 
-function showOperationColors(operation?: Operation): void {
+function showOperationColors(operation?: Operation, darkerSwap = false): void {
   positionButtons.forEach((button, index) => {
-    button.getAnimations().find((animation) => animation.id === "swap-feedback")?.cancel();
     button.removeAttribute("data-operation");
     if (!operation) return;
 
     const [left, right] = operation.positions;
     if (operation.kind === "swap") {
-      if (index === left || index === right) button.dataset.operation = "swap";
+      if (index === left || index === right) {
+        button.dataset.operation = darkerSwap ? "swap-dark" : "swap";
+      }
     } else if (
       (index === left && operation.relation >= 0)
       || (index === right && operation.relation <= 0)
@@ -124,6 +126,7 @@ function canOperate(): boolean {
 
 function start(): void {
   stopPlayback();
+  consecutiveSwaps = 0;
   init(length);
   elementCount.textContent = `要素数 ${length}`;
   history.length = 0;
@@ -154,6 +157,7 @@ function start(): void {
         selected.push(index);
       }
       result.textContent = "";
+      consecutiveSwaps = 0;
       showOperationColors();
       updateSelection();
     });
@@ -165,6 +169,7 @@ function start(): void {
 
 compareButton.addEventListener("click", () => {
   if (!canOperate()) return;
+  consecutiveSwaps = 0;
   const [first, second] = selected;
   const left = Math.min(first, second);
   const right = Math.max(first, second);
@@ -184,20 +189,13 @@ swapButton.addEventListener("click", () => {
   const message = `[${i}] と [${j}] を交換しました`;
   const operation: Operation = { kind: "swap", positions: [i, j], message };
   history.push(operation);
-  showOperationColors(operation);
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (const index of operation.positions) {
-      const button = positionButtons[index];
-      button.animate(
-        [{ backgroundColor: "#6acb8b" }, { backgroundColor: "var(--swap-fill)" }],
-        { id: "swap-feedback", duration: 300, easing: "ease-out" },
-      );
-    }
-  }
-  result.textContent = message;
+  consecutiveSwaps += 1;
+  showOperationColors(operation, consecutiveSwaps % 2 === 0);
+  result.textContent = consecutiveSwaps > 1 ? `${message} ×${consecutiveSwaps}` : message;
 });
 
 submitButton.addEventListener("click", () => {
+  consecutiveSwaps = 0;
   showOperationColors();
   if (!submit()) {
     result.textContent = "失敗";

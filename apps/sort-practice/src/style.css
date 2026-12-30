@@ -117,6 +117,10 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-fill);
 }
 
+#positions button[data-operation="swap-dark"] {
+  background-color: #9fdfb3;
+}
+
 #element-count,
 #operation-count {
   margin-block: 1rem 0;
