@@ -19,6 +19,11 @@ main {
   margin-block: 1rem;
 }
 
+#auxiliary-positions {
+  border-block-start: 1px solid #a6a6a6;
+  padding-block-start: 1rem;
+}
+
 button {
   --button-blue: #0017c1;
   --button-hover: #000f80;
