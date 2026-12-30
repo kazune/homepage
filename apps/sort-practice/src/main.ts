@@ -31,6 +31,7 @@ type Operation = {
 } & ({ kind: "compare"; relation: -1 | 0 | 1 } | { kind: "swap" });
 
 const history: Operation[] = [];
+let totalComparisons = 0;
 let replayValues: number[] = [];
 let replayStep = 0;
 let playbackTimer: number | undefined;
@@ -62,6 +63,7 @@ function replaySwap(operation: Operation): void {
 
 function showOperationColors(operation?: Operation): void {
   positionButtons.forEach((button, index) => {
+    button.getAnimations().find((animation) => animation.id === "swap-feedback")?.cancel();
     button.removeAttribute("data-operation");
     if (!operation) return;
 
@@ -77,12 +79,12 @@ function showOperationColors(operation?: Operation): void {
   });
 }
 
-function showOperationCount(steps: number): void {
+function countComparisons(steps: number): number {
   let comparisons = 0;
   for (let index = 0; index < steps; index += 1) {
     if (history[index].kind === "compare") comparisons += 1;
   }
-  operationCount.textContent = `比較 ${comparisons}回・交換 ${steps - comparisons}回`;
+  return comparisons;
 }
 
 function showReplayStep(): void {
@@ -93,7 +95,10 @@ function showReplayStep(): void {
   });
   showOperationColors(operation);
   result.textContent = operation?.message ?? "最初の配列";
-  showOperationCount(replayStep);
+  const comparisons = countComparisons(replayStep);
+  const swaps = replayStep - comparisons;
+  const totalSwaps = history.length - totalComparisons;
+  operationCount.textContent = `比較 ${comparisons}/${totalComparisons}回・交換 ${swaps}/${totalSwaps}回`;
   initialState.disabled = replayStep === 0;
   previousOperation.disabled = replayStep === 0;
   nextOperation.disabled = replayStep === history.length;
@@ -180,6 +185,15 @@ swapButton.addEventListener("click", () => {
   const operation: Operation = { kind: "swap", positions: [i, j], message };
   history.push(operation);
   showOperationColors(operation);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const index of operation.positions) {
+      const button = positionButtons[index];
+      button.animate(
+        [{ backgroundColor: "#6acb8b" }, { backgroundColor: "var(--swap-fill)" }],
+        { id: "swap-feedback", duration: 300, easing: "ease-out" },
+      );
+    }
+  }
   result.textContent = message;
 });
 
@@ -191,7 +205,8 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
-  showOperationCount(history.length);
+  totalComparisons = countComparisons(history.length);
+  operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
   operationCount.hidden = false;
   const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
   instructions.textContent = length < 2
