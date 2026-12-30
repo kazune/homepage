@@ -92,12 +92,18 @@ button[data-needs-selection]:hover {
   color: #1a1a1a;
 }
 
-#positions button:is([aria-pressed="true"]:enabled, [data-replay-target]) {
-  border-width: 3px;
-  padding: calc(0.5rem - 2px) calc(1rem - 2px);
+#positions button[aria-pressed="true"]:enabled {
+  border-width: 4px;
+  padding: calc(0.5rem - 3px) calc(1rem - 3px);
+}
+
+#positions button[aria-pressed="true"]:enabled:not([data-operation]) {
+  background-color: #e0e6ff;
 }
 
 #positions button[data-replay-target] {
+  border-width: 3px;
+  padding: calc(0.5rem - 2px) calc(1rem - 2px);
   border-color: #1a1a1a;
 }
 
@@ -111,7 +117,12 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-fill);
 }
 
-#element-count {
+#positions button[data-operation="swap-dark"] {
+  background-color: #9fdfb3;
+}
+
+#element-count,
+#operation-count {
   margin-block: 1rem 0;
   color: #626262;
   font-size: 0.875rem;

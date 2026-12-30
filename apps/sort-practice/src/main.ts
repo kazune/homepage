@@ -15,6 +15,7 @@ const playback = document.querySelector<HTMLButtonElement>("#playback")!;
 const playbackIcon = playback.querySelector("span")!;
 const nextOperation = document.querySelector<HTMLButtonElement>("#next-operation")!;
 const result = document.querySelector<HTMLParagraphElement>("#result")!;
+const operationCount = document.querySelector<HTMLParagraphElement>("#operation-count")!;
 
 const { init, compare, swap, submit } = createGame((values) => {
   replayValues = [...values];
@@ -30,6 +31,8 @@ type Operation = {
 } & ({ kind: "compare"; relation: -1 | 0 | 1 } | { kind: "swap" });
 
 const history: Operation[] = [];
+let consecutiveSwaps = 0;
+let totalComparisons = 0;
 let replayValues: number[] = [];
 let replayStep = 0;
 let playbackTimer: number | undefined;
@@ -59,14 +62,16 @@ function replaySwap(operation: Operation): void {
   }
 }
 
-function showOperationColors(operation?: Operation): void {
+function showOperationColors(operation?: Operation, darkerSwap = false): void {
   positionButtons.forEach((button, index) => {
     button.removeAttribute("data-operation");
     if (!operation) return;
 
     const [left, right] = operation.positions;
     if (operation.kind === "swap") {
-      if (index === left || index === right) button.dataset.operation = "swap";
+      if (index === left || index === right) {
+        button.dataset.operation = darkerSwap ? "swap-dark" : "swap";
+      }
     } else if (
       (index === left && operation.relation >= 0)
       || (index === right && operation.relation <= 0)
@@ -74,6 +79,14 @@ function showOperationColors(operation?: Operation): void {
       button.dataset.operation = "compare";
     }
   });
+}
+
+function countComparisons(steps: number): number {
+  let comparisons = 0;
+  for (let index = 0; index < steps; index += 1) {
+    if (history[index].kind === "compare") comparisons += 1;
+  }
+  return comparisons;
 }
 
 function showReplayStep(): void {
@@ -84,6 +97,10 @@ function showReplayStep(): void {
   });
   showOperationColors(operation);
   result.textContent = operation?.message ?? "最初の配列";
+  const comparisons = countComparisons(replayStep);
+  const swaps = replayStep - comparisons;
+  const totalSwaps = history.length - totalComparisons;
+  operationCount.textContent = `比較 ${comparisons}/${totalComparisons}回・交換 ${swaps}/${totalSwaps}回`;
   initialState.disabled = replayStep === 0;
   previousOperation.disabled = replayStep === 0;
   nextOperation.disabled = replayStep === history.length;
@@ -109,9 +126,11 @@ function canOperate(): boolean {
 
 function start(): void {
   stopPlayback();
+  consecutiveSwaps = 0;
   init(length);
   elementCount.textContent = `要素数 ${length}`;
   history.length = 0;
+  operationCount.hidden = true;
   replayValues = [];
   replayStep = 0;
   instructions.textContent = length < 2
@@ -138,6 +157,7 @@ function start(): void {
         selected.push(index);
       }
       result.textContent = "";
+      consecutiveSwaps = 0;
       showOperationColors();
       updateSelection();
     });
@@ -149,6 +169,7 @@ function start(): void {
 
 compareButton.addEventListener("click", () => {
   if (!canOperate()) return;
+  consecutiveSwaps = 0;
   const [first, second] = selected;
   const left = Math.min(first, second);
   const right = Math.max(first, second);
@@ -168,11 +189,13 @@ swapButton.addEventListener("click", () => {
   const message = `[${i}] と [${j}] を交換しました`;
   const operation: Operation = { kind: "swap", positions: [i, j], message };
   history.push(operation);
-  showOperationColors(operation);
-  result.textContent = message;
+  consecutiveSwaps += 1;
+  showOperationColors(operation, consecutiveSwaps % 2 === 0);
+  result.textContent = consecutiveSwaps > 1 ? `${message} ×${consecutiveSwaps}` : message;
 });
 
 submitButton.addEventListener("click", () => {
+  consecutiveSwaps = 0;
   showOperationColors();
   if (!submit()) {
     result.textContent = "失敗";
@@ -180,6 +203,9 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
+  totalComparisons = countComparisons(history.length);
+  operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
+  operationCount.hidden = false;
   const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
   instructions.textContent = length < 2
     ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
