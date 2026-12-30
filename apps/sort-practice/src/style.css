@@ -117,7 +117,8 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-fill);
 }
 
-#element-count {
+#element-count,
+#operation-count {
   margin-block: 1rem 0;
   color: #626262;
   font-size: 0.875rem;

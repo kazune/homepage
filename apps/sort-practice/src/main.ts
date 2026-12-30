@@ -15,6 +15,7 @@ const playback = document.querySelector<HTMLButtonElement>("#playback")!;
 const playbackIcon = playback.querySelector("span")!;
 const nextOperation = document.querySelector<HTMLButtonElement>("#next-operation")!;
 const result = document.querySelector<HTMLParagraphElement>("#result")!;
+const operationCount = document.querySelector<HTMLParagraphElement>("#operation-count")!;
 
 const { init, compare, swap, submit } = createGame((values) => {
   replayValues = [...values];
@@ -76,6 +77,14 @@ function showOperationColors(operation?: Operation): void {
   });
 }
 
+function showOperationCount(steps: number): void {
+  let comparisons = 0;
+  for (let index = 0; index < steps; index += 1) {
+    if (history[index].kind === "compare") comparisons += 1;
+  }
+  operationCount.textContent = `比較 ${comparisons}回・交換 ${steps - comparisons}回`;
+}
+
 function showReplayStep(): void {
   showValues();
   const operation = history[replayStep - 1];
@@ -84,6 +93,7 @@ function showReplayStep(): void {
   });
   showOperationColors(operation);
   result.textContent = operation?.message ?? "最初の配列";
+  showOperationCount(replayStep);
   initialState.disabled = replayStep === 0;
   previousOperation.disabled = replayStep === 0;
   nextOperation.disabled = replayStep === history.length;
@@ -112,6 +122,7 @@ function start(): void {
   init(length);
   elementCount.textContent = `要素数 ${length}`;
   history.length = 0;
+  operationCount.hidden = true;
   replayValues = [];
   replayStep = 0;
   instructions.textContent = length < 2
@@ -180,6 +191,8 @@ submitButton.addEventListener("click", () => {
   }
 
   result.textContent = "成功";
+  showOperationCount(history.length);
+  operationCount.hidden = false;
   const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
   instructions.textContent = length < 2
     ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
