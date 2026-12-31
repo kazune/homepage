@@ -1,5 +1,6 @@
 import { createGame } from "./game.js";
 
+const theme = document.querySelector<HTMLSelectElement>("#theme")!;
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
 const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
@@ -302,6 +303,11 @@ nextButton.addEventListener("click", () => {
   length += 1;
   start();
   positionButtons[0].focus();
+});
+
+theme.value = "system";
+theme.addEventListener("change", () => {
+  document.documentElement.dataset.theme = theme.value;
 });
 
 start();
