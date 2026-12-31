@@ -155,7 +155,7 @@ function start(): void {
   auxiliaryPositions.hidden = true;
   level.textContent = `レベル ${length}`;
   history.length = 0;
-  operationCount.hidden = true;
+  operationCount.textContent = "";
   replayValues = [];
   replayStep = 0;
   instructions.textContent = length < 2
@@ -231,7 +231,6 @@ submitButton.addEventListener("click", () => {
   result.textContent = "成功";
   totalComparisons = countComparisons(history.length);
   operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
-  operationCount.hidden = false;
   const nextLevel = length + 1;
   nextButton.textContent = `レベル ${nextLevel} に進む`;
   const continueMessage = `次は${nextLevel}要素に挑戦できます。`;

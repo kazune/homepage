@@ -176,6 +176,11 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-repeat-fill);
 }
 
+#result,
+#operation-count {
+  min-block-size: 1.6em;
+}
+
 #operation-count {
   margin-block: 1rem 0;
   color: var(--muted);
