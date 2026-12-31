@@ -155,9 +155,8 @@ function start(): void {
   init(length);
   auxiliaryOption.hidden = length === 0;
   auxiliaryUsed.hidden = true;
-  showAuxiliary.checked = false;
   showAuxiliary.disabled = false;
-  auxiliaryPositions.hidden = true;
+  auxiliaryPositions.hidden = !showAuxiliary.checked;
   level.textContent = `レベル ${length}`;
   history.length = 0;
   operationCount.textContent = "";
@@ -321,4 +320,5 @@ theme.addEventListener("change", () => {
   document.documentElement.dataset.theme = theme.value;
 });
 
+showAuxiliary.checked = false;
 start();
