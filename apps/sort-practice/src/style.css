@@ -36,6 +36,22 @@ main {
   padding: 0 1rem;
 }
 
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+
+header h1,
+#level {
+  margin: 0;
+}
+
+footer {
+  margin-block-start: 2rem;
+}
+
 #positions, #auxiliary-positions:not([hidden]), .actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -152,13 +168,12 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-repeat-fill);
 }
 
-#element-count,
+#level,
 #operation-count {
-  margin-block: 1rem 0;
   color: var(--muted);
   font-size: 0.875rem;
 }
 
-#element-count + #positions {
-  margin-block-start: 0.5rem;
+#operation-count {
+  margin-block: 1rem 0;
 }

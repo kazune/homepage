@@ -2,7 +2,7 @@ import { createGame } from "./game.js";
 
 const theme = document.querySelector<HTMLSelectElement>("#theme")!;
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
-const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
+const level = document.querySelector<HTMLParagraphElement>("#level")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
 const auxiliaryOption = document.querySelector<HTMLLabelElement>("#auxiliary-option")!;
 const showAuxiliary = document.querySelector<HTMLInputElement>("#show-auxiliary")!;
@@ -153,7 +153,7 @@ function start(): void {
   showAuxiliary.checked = false;
   showAuxiliary.disabled = false;
   auxiliaryPositions.hidden = true;
-  elementCount.textContent = `要素数 ${length}`;
+  level.textContent = `レベル ${length}`;
   history.length = 0;
   operationCount.hidden = true;
   replayValues = [];
