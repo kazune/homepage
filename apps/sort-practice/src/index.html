@@ -10,9 +10,22 @@
 <body>
   <main>
     <h1>ソート実習</h1>
+    <label>
+      テーマ
+      <select id="theme" autocomplete="off">
+        <option value="system">端末に合わせる</option>
+        <option value="light">ライト</option>
+        <option value="dark">ダーク</option>
+      </select>
+    </label>
     <p id="instructions">「整列完了」を押してください。</p>
+    <label id="auxiliary-option" hidden>
+      <input id="show-auxiliary" type="checkbox" aria-controls="auxiliary-positions">
+      補助領域を表示
+    </label>
     <p id="element-count">要素数 0</p>
     <div id="positions" role="group" aria-label="配列の位置"></div>
+    <div id="auxiliary-positions" role="group" aria-label="補助領域の位置" hidden></div>
     <div class="actions">
       <button id="compare" type="button">比較</button>
       <button id="swap" type="button">交換</button>

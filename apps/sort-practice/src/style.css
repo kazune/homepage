@@ -1,34 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #191b21);
+  --text: light-dark(#1a1a1a, #f1f2f6);
+  --accent: light-dark(#0017c1, #b4c0ff);
+  --accent-hover: light-dark(#000f80, #d0d8ff);
+  --border: light-dark(#a6a6a6, #737887);
+  --muted: light-dark(#626262, #b7bcc9);
+  --disabled-fill: light-dark(#ededed, #282b35);
+  --hover-fill: light-dark(#e8ecff, #303953);
+  --selected-fill: light-dark(#e0e6ff, #34416e);
+  --swap-repeat-fill: light-dark(#9fdfb3, #24593d);
+  --compare-fill: light-dark(#ffe2bf, #633e24);
+  --swap-fill: light-dark(#d3f3dc, #214633);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
+  background-color: var(--surface);
+  color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
 }
 
 main {
-  --compare-fill: #ffe2bf;
-  --swap-fill: #d3f3dc;
   max-width: 40rem;
   margin: 3rem auto;
   padding: 0 1rem;
 }
 
-#positions, .actions:not([hidden]) {
+#positions, #auxiliary-positions:not([hidden]), .actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-block: 1rem;
 }
 
+#auxiliary-positions {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1rem;
+}
+
+select {
+  font: inherit;
+}
+
 button {
-  --button-blue: #0017c1;
-  --button-hover: #000f80;
   min-width: 3rem;
   min-height: 3rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--button-blue);
+  border: 1px solid var(--accent);
   border-radius: 0.5rem;
-  background-color: white;
-  color: var(--button-blue);
+  background-color: var(--surface);
+  color: var(--accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -39,7 +70,7 @@ button {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-inline-end: 0.5rem;
-  border-inline-end: 1px solid #a6a6a6;
+  border-inline-end: 1px solid var(--border);
 }
 
 #replay-controls button {
@@ -47,29 +78,29 @@ button {
 }
 
 button:not(:disabled, [aria-disabled="true"], [data-needs-selection]):hover {
-  background-color: #e8ecff;
+  background-color: var(--hover-fill);
   text-decoration: underline;
 }
 
 button:where(#submit, #next) {
-  background-color: var(--button-blue);
-  color: white;
+  background-color: var(--accent);
+  color: var(--surface);
 }
 
 button:is(#submit, #next):not(:disabled, [aria-disabled="true"]):hover {
-  background-color: var(--button-hover);
+  background-color: var(--accent-hover);
 }
 
 button:focus-visible {
-  outline: 3px solid #1a1a1a;
+  outline: 3px solid var(--text);
   outline-offset: 2px;
   box-shadow: 0 0 0 6px #ffd43d;
 }
 
 button:is(:disabled, [aria-disabled="true"], [data-needs-selection]) {
-  border-color: #a6a6a6;
-  background-color: #ededed;
-  color: #626262;
+  border-color: var(--border);
+  background-color: var(--disabled-fill);
+  color: var(--muted);
 }
 
 button:is(:disabled, [aria-disabled="true"]) {
@@ -80,51 +111,51 @@ button[data-needs-selection]:hover {
   text-decoration: underline;
 }
 
-#positions button {
+:is(#positions, #auxiliary-positions) button {
   box-sizing: border-box;
   min-inline-size: calc(5ch + 2rem + 2px);
   font-variant-numeric: tabular-nums;
 }
 
-#positions button:disabled {
+:is(#positions, #auxiliary-positions) button:disabled {
   border-color: transparent;
   background-color: transparent;
-  color: #1a1a1a;
+  color: var(--text);
 }
 
-#positions button[aria-pressed="true"]:enabled {
+:is(#positions, #auxiliary-positions) button[aria-pressed="true"]:enabled {
   border-width: 4px;
   padding: calc(0.5rem - 3px) calc(1rem - 3px);
 }
 
-#positions button[aria-pressed="true"]:enabled:not([data-operation]) {
-  background-color: #e0e6ff;
+:is(#positions, #auxiliary-positions) button[aria-pressed="true"]:enabled:not([data-operation]) {
+  background-color: var(--selected-fill);
 }
 
-#positions button[data-replay-target] {
+:is(#positions, #auxiliary-positions) button[data-replay-target] {
   border-width: 3px;
   padding: calc(0.5rem - 2px) calc(1rem - 2px);
-  border-color: #1a1a1a;
+  border-color: var(--text);
 }
 
 #compare:not([data-needs-selection]),
-#positions button[data-operation="compare"] {
+:is(#positions, #auxiliary-positions) button[data-operation="compare"] {
   background-color: var(--compare-fill);
 }
 
 #swap:not([data-needs-selection]),
-#positions button[data-operation="swap"] {
+:is(#positions, #auxiliary-positions) button[data-operation="swap"] {
   background-color: var(--swap-fill);
 }
 
-#positions button[data-operation="swap-dark"] {
-  background-color: #9fdfb3;
+:is(#positions, #auxiliary-positions) button[data-operation="swap-dark"] {
+  background-color: var(--swap-repeat-fill);
 }
 
 #element-count,
 #operation-count {
   margin-block: 1rem 0;
-  color: #626262;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 

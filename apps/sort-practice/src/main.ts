@@ -1,8 +1,12 @@
 import { createGame } from "./game.js";
 
+const theme = document.querySelector<HTMLSelectElement>("#theme")!;
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
 const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
+const auxiliaryOption = document.querySelector<HTMLLabelElement>("#auxiliary-option")!;
+const showAuxiliary = document.querySelector<HTMLInputElement>("#show-auxiliary")!;
+const auxiliaryPositions = document.querySelector<HTMLDivElement>("#auxiliary-positions")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
 const swapButton = document.querySelector<HTMLButtonElement>("#swap")!;
 const submitButton = document.querySelector<HTMLButtonElement>("#submit")!;
@@ -18,7 +22,7 @@ const result = document.querySelector<HTMLParagraphElement>("#result")!;
 const operationCount = document.querySelector<HTMLParagraphElement>("#operation-count")!;
 
 const { init, compare, swap, submit } = createGame((values) => {
-  replayValues = [...values];
+  replayValues = values.concat(Array<number>(length).fill(Infinity));
   showValues();
 });
 
@@ -51,7 +55,7 @@ function updatePlaybackButton(): void {
 
 function showValues(): void {
   positionButtons.forEach((button, index) => {
-    button.textContent = String(replayValues[index]);
+    button.textContent = replayValues[index] === Infinity ? "∞" : String(replayValues[index]);
   });
 }
 
@@ -118,16 +122,37 @@ function updateSelection(): void {
 
 function canOperate(): boolean {
   if (selected.length === 2) return true;
-  result.textContent = length < 2
+  result.textContent = length < 2 && auxiliaryPositions.hidden
     ? "比較・交換は2要素から使えます。"
     : "位置を2つ選んでください。";
   return false;
 }
 
+function recordOperation(operation: Operation): void {
+  history.push(operation);
+  if (operation.positions.some((index) => index >= length)) {
+    showAuxiliary.disabled = true;
+  }
+}
+
+showAuxiliary.addEventListener("change", () => {
+  auxiliaryPositions.hidden = !showAuxiliary.checked;
+  if (auxiliaryPositions.hidden) {
+    for (let index = selected.length - 1; index >= 0; index -= 1) {
+      if (selected[index] >= length) selected.splice(index, 1);
+    }
+    updateSelection();
+  }
+});
+
 function start(): void {
   stopPlayback();
   consecutiveSwaps = 0;
   init(length);
+  auxiliaryOption.hidden = length === 0;
+  showAuxiliary.checked = false;
+  showAuxiliary.disabled = false;
+  auxiliaryPositions.hidden = true;
   elementCount.textContent = `要素数 ${length}`;
   history.length = 0;
   operationCount.hidden = true;
@@ -144,7 +169,7 @@ function start(): void {
   replayButton.hidden = true;
   replayControls.hidden = true;
   nextButton.hidden = true;
-  positionButtons = Array.from({ length }, (_, index) => {
+  positionButtons = Array.from({ length: 2 * length }, (_, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = `[${index}]`;
@@ -163,7 +188,8 @@ function start(): void {
     });
     return button;
   });
-  positions.replaceChildren(...positionButtons);
+  positions.replaceChildren(...positionButtons.slice(0, length));
+  auxiliaryPositions.replaceChildren(...positionButtons.slice(length));
   updateSelection();
 }
 
@@ -177,7 +203,7 @@ compareButton.addEventListener("click", () => {
   const symbol = ["<", "=", ">"][relation + 1];
   const message = `[${left}] ${symbol} [${right}]`;
   const operation: Operation = { kind: "compare", positions: [left, right], relation, message };
-  history.push(operation);
+  recordOperation(operation);
   showOperationColors(operation);
   result.textContent = message;
 });
@@ -188,7 +214,7 @@ swapButton.addEventListener("click", () => {
   swap(i, j);
   const message = `[${i}] と [${j}] を交換しました`;
   const operation: Operation = { kind: "swap", positions: [i, j], message };
-  history.push(operation);
+  recordOperation(operation);
   consecutiveSwaps += 1;
   showOperationColors(operation, consecutiveSwaps % 2 === 0);
   result.textContent = consecutiveSwaps > 1 ? `${message} ×${consecutiveSwaps}` : message;
@@ -207,7 +233,7 @@ submitButton.addEventListener("click", () => {
   operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
   operationCount.hidden = false;
   const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
-  instructions.textContent = length < 2
+  instructions.textContent = length < 2 && !showAuxiliary.disabled
     ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
     : continueMessage;
   positionButtons.forEach((button) => { button.disabled = true; });
@@ -277,6 +303,11 @@ nextButton.addEventListener("click", () => {
   length += 1;
   start();
   positionButtons[0].focus();
+});
+
+theme.value = "system";
+theme.addEventListener("change", () => {
+  document.documentElement.dataset.theme = theme.value;
 });
 
 start();
