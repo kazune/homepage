@@ -51,8 +51,8 @@ header h1,
 #level {
   padding: 0.2em 0.65em;
   border-radius: 0.5rem;
-  background-color: var(--accent);
-  color: var(--surface);
+  background-color: var(--selected-fill);
+  color: var(--accent);
   font-weight: 700;
 }
 
