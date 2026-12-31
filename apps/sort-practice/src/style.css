@@ -36,6 +36,44 @@ main {
   padding: 0 1rem;
 }
 
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+
+header h1,
+#level {
+  margin: 0;
+}
+
+#level {
+  padding: 0.2em 0.65em;
+  border-radius: 0.5rem;
+  background-color: var(--selected-fill);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#settings-toggle {
+  margin-inline-start: auto;
+}
+
+#settings:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+#auxiliary-used {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 #positions, #auxiliary-positions:not([hidden]), .actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -152,13 +190,13 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-repeat-fill);
 }
 
-#element-count,
+#result,
+#operation-count {
+  min-block-size: 1.6em;
+}
+
 #operation-count {
   margin-block: 1rem 0;
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-#element-count + #positions {
-  margin-block-start: 0.5rem;
 }

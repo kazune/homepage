@@ -1,10 +1,13 @@
 import { createGame } from "./game.js";
 
 const theme = document.querySelector<HTMLSelectElement>("#theme")!;
+const settingsToggle = document.querySelector<HTMLButtonElement>("#settings-toggle")!;
+const settings = document.querySelector<HTMLDivElement>("#settings")!;
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
-const elementCount = document.querySelector<HTMLParagraphElement>("#element-count")!;
+const level = document.querySelector<HTMLParagraphElement>("#level")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
-const auxiliaryOption = document.querySelector<HTMLLabelElement>("#auxiliary-option")!;
+const auxiliaryOption = document.querySelector<HTMLDivElement>("#auxiliary-option")!;
+const auxiliaryUsed = document.querySelector<HTMLSpanElement>("#auxiliary-used")!;
 const showAuxiliary = document.querySelector<HTMLInputElement>("#show-auxiliary")!;
 const auxiliaryPositions = document.querySelector<HTMLDivElement>("#auxiliary-positions")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
@@ -132,6 +135,7 @@ function recordOperation(operation: Operation): void {
   history.push(operation);
   if (operation.positions.some((index) => index >= length)) {
     showAuxiliary.disabled = true;
+    auxiliaryUsed.hidden = false;
   }
 }
 
@@ -150,12 +154,12 @@ function start(): void {
   consecutiveSwaps = 0;
   init(length);
   auxiliaryOption.hidden = length === 0;
-  showAuxiliary.checked = false;
+  auxiliaryUsed.hidden = true;
   showAuxiliary.disabled = false;
-  auxiliaryPositions.hidden = true;
-  elementCount.textContent = `要素数 ${length}`;
+  auxiliaryPositions.hidden = !showAuxiliary.checked;
+  level.textContent = `レベル ${length}`;
   history.length = 0;
-  operationCount.hidden = true;
+  operationCount.textContent = "";
   replayValues = [];
   replayStep = 0;
   instructions.textContent = length < 2
@@ -231,8 +235,9 @@ submitButton.addEventListener("click", () => {
   result.textContent = "成功";
   totalComparisons = countComparisons(history.length);
   operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
-  operationCount.hidden = false;
-  const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
+  const nextLevel = length + 1;
+  nextButton.textContent = `レベル ${nextLevel} に進む`;
+  const continueMessage = `次は${nextLevel}要素に挑戦できます。`;
   instructions.textContent = length < 2 && !showAuxiliary.disabled
     ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
     : continueMessage;
@@ -305,9 +310,15 @@ nextButton.addEventListener("click", () => {
   positionButtons[0].focus();
 });
 
+settingsToggle.addEventListener("click", () => {
+  settings.hidden = !settings.hidden;
+  settingsToggle.setAttribute("aria-expanded", String(!settings.hidden));
+});
+
 theme.value = "system";
 theme.addEventListener("change", () => {
   document.documentElement.dataset.theme = theme.value;
 });
 
+showAuxiliary.checked = false;
 start();
