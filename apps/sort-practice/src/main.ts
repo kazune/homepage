@@ -232,7 +232,9 @@ submitButton.addEventListener("click", () => {
   totalComparisons = countComparisons(history.length);
   operationCount.textContent = `比較 ${totalComparisons}回・交換 ${history.length - totalComparisons}回`;
   operationCount.hidden = false;
-  const continueMessage = `「続ける」で${length + 1}要素に挑戦。`;
+  const nextLevel = length + 1;
+  nextButton.textContent = `レベル ${nextLevel} に進む`;
+  const continueMessage = `次は${nextLevel}要素に挑戦できます。`;
   instructions.textContent = length < 2 && !showAuxiliary.disabled
     ? `長さ${length}の配列は必ず整列しています。${continueMessage}`
     : continueMessage;
