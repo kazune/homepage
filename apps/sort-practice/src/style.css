@@ -48,6 +48,14 @@ header h1,
   margin: 0;
 }
 
+#level {
+  padding: 0.2em 0.65em;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+}
+
 footer {
   margin-block-start: 2rem;
 }
@@ -168,12 +176,8 @@ button[data-needs-selection]:hover {
   background-color: var(--swap-repeat-fill);
 }
 
-#level,
-#operation-count {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 #operation-count {
   margin-block: 1rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
