@@ -1,10 +1,13 @@
 import { createGame } from "./game.js";
 
 const theme = document.querySelector<HTMLSelectElement>("#theme")!;
+const settingsToggle = document.querySelector<HTMLButtonElement>("#settings-toggle")!;
+const settings = document.querySelector<HTMLDivElement>("#settings")!;
 const instructions = document.querySelector<HTMLParagraphElement>("#instructions")!;
 const level = document.querySelector<HTMLParagraphElement>("#level")!;
 const positions = document.querySelector<HTMLDivElement>("#positions")!;
-const auxiliaryOption = document.querySelector<HTMLLabelElement>("#auxiliary-option")!;
+const auxiliaryOption = document.querySelector<HTMLDivElement>("#auxiliary-option")!;
+const auxiliaryUsed = document.querySelector<HTMLSpanElement>("#auxiliary-used")!;
 const showAuxiliary = document.querySelector<HTMLInputElement>("#show-auxiliary")!;
 const auxiliaryPositions = document.querySelector<HTMLDivElement>("#auxiliary-positions")!;
 const compareButton = document.querySelector<HTMLButtonElement>("#compare")!;
@@ -132,6 +135,7 @@ function recordOperation(operation: Operation): void {
   history.push(operation);
   if (operation.positions.some((index) => index >= length)) {
     showAuxiliary.disabled = true;
+    auxiliaryUsed.hidden = false;
   }
 }
 
@@ -150,6 +154,7 @@ function start(): void {
   consecutiveSwaps = 0;
   init(length);
   auxiliaryOption.hidden = length === 0;
+  auxiliaryUsed.hidden = true;
   showAuxiliary.checked = false;
   showAuxiliary.disabled = false;
   auxiliaryPositions.hidden = true;
@@ -304,6 +309,11 @@ nextButton.addEventListener("click", () => {
   length += 1;
   start();
   positionButtons[0].focus();
+});
+
+settingsToggle.addEventListener("click", () => {
+  settings.hidden = !settings.hidden;
+  settingsToggle.setAttribute("aria-expanded", String(!settings.hidden));
 });
 
 theme.value = "system";

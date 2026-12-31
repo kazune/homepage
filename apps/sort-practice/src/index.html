@@ -12,12 +12,26 @@
     <header>
       <h1>ソート実習</h1>
       <p id="level">レベル 0</p>
+      <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">設定</button>
     </header>
+    <div id="settings" role="group" aria-label="設定" hidden>
+      <div id="auxiliary-option" hidden>
+        <label>
+          <input id="show-auxiliary" type="checkbox" aria-controls="auxiliary-positions">
+          補助領域を表示
+        </label>
+        <span id="auxiliary-used" hidden>このラウンドでは使用済み</span>
+      </div>
+      <label>
+        テーマ
+        <select id="theme" autocomplete="off">
+          <option value="system">端末に合わせる</option>
+          <option value="light">ライト</option>
+          <option value="dark">ダーク</option>
+        </select>
+      </label>
+    </div>
     <p id="instructions">「整列完了」を押してください。</p>
-    <label id="auxiliary-option" hidden>
-      <input id="show-auxiliary" type="checkbox" aria-controls="auxiliary-positions">
-      補助領域を表示
-    </label>
     <div id="positions" role="group" aria-label="配列の位置"></div>
     <div id="auxiliary-positions" role="group" aria-label="補助領域の位置" hidden></div>
     <div class="actions">
@@ -35,16 +49,6 @@
     </div>
     <p id="result" role="status"></p>
     <p id="operation-count"></p>
-    <footer>
-      <label>
-        テーマ
-        <select id="theme" autocomplete="off">
-          <option value="system">端末に合わせる</option>
-          <option value="light">ライト</option>
-          <option value="dark">ダーク</option>
-        </select>
-      </label>
-    </footer>
   </main>
 </body>
 </html>
